@@ -5,47 +5,40 @@
   ...
 }:
 
-let
-  session = "${pkgs.xorg.xinit}/bin/startx ${pkgs.openbox}/bin/openbox-session";
-in
 {
   services.xserver = {
-    enable = true;
-    displayManager.startx.enable = true;
+    enable = false;
+    displayManager.lightdm.enable = false;
   };
-
-  services.greetd = {
-    enable = true;
-    settings = {
-      initial_session = {
-        command = session;
-        user = "kuba";
-      };
-      default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd '${session}'";
-        user = "kuba";
-      };
-    };
-  };
-
   services.pipewire = {
     enable = true;
     pulse.enable = true;
   };
-
   xdg.portal = {
     enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-    config.common.default = "gtk";
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gtk
+      pkgs.xdg-desktop-portal-wlr
+    ];
+    config.common.default = [
+      "gtk"
+      "wlr"
+    ];
   };
-
-  environment.systemPackages = [
-    pkgs.openbox
-    pkgs.xterm
-  ];
-
-    environment.etc."xdg/openbox/autostart".text = ''
-    ${pkgs.xorg.xset}/bin/xset s off -dpms &
-    steam -silent &
-    '';
+  services.greetd = {
+    enable = true;
+    settings = {
+      # Auto-login as kuba on boot. This only runs once per boot.
+      initial_session = {
+        command = "sway --unsupported-gpu";
+        user = "kuba";
+      };
+      # Fallback greeter: only shown if the session above exits/logs out.
+      default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd 'sway --unsupported-gpu'";
+        user = "kuba";
+      };
+    };
+  };
 }
+
