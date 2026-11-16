@@ -32,6 +32,7 @@
     zathura
     zip
     tokei
+    freecad
   ];
 
   programs.nh = {
