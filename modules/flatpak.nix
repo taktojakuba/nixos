@@ -5,6 +5,9 @@
       name = "flathub";
       location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
     }];
-    packages = [ "flathub:app/com.bambulab.BambuStudio//stable" ];
+    packages = [
+        { appId = "com.bambulab.BambuStudio"; origin = "flathub"; }
+        { appId = "com.valvesoftware.SteamLink"; origin = "flathub"; }
+    ];
   };
 }
