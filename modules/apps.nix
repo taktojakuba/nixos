@@ -38,6 +38,7 @@
     vesktop
     supertuxkart
     mcomix
+    krita
   ];
 
   programs.nh = {

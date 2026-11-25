@@ -22,7 +22,13 @@
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = false;
   services.libinput.enable = true;
-  services.power-profiles-daemon.enable = true;
+  services.power-profiles-daemon.enable = false;
+  services.tuned.enable = true;
+  services.tuned.ppdSupport = true;
+  services.tuned.ppdSettings = {
+        main.default = "power-saver";
+        profiles.power-saver = "laptop-battery-powersave";
+  };
   zramSwap = {
     enable = true;
     memoryPercent = 50;

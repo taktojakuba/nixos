@@ -27,7 +27,7 @@
     nodejs
     pkg-config
     prettier
-    (python3.withPackages (ps: [ ps.pillow ps.opencv4 ]))
+    (python3.withPackages (ps: [ ps.pywayland ps.pillow]))
     ruff
     rustc
     vim
