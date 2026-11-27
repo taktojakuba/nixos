@@ -26,8 +26,16 @@
   services.tuned.enable = true;
   services.tuned.ppdSupport = true;
   services.tuned.ppdSettings = {
-        main.default = "power-saver";
-        profiles.power-saver = "laptop-battery-powersave";
+    main = {
+        default = "power-saver";
+        battery_detection = true;
+    };
+    profiles = {
+        power-saver = "laptop-battery-powersave";
+        balanced = "balanced";
+        performance = "throughput-performance";
+    };
+    battery.balanced = "balanced-battery";
   };
   zramSwap = {
     enable = true;
