@@ -21,5 +21,6 @@
     nerd-fonts.fira-code
     nerd-fonts.jetbrains-mono
     noto-fonts
+    fixedsys-excelsior
   ];
 }
