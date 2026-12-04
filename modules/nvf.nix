@@ -62,7 +62,6 @@
 				lua.enable = true;
                 bash.enable = true;
                 cmake.enable = true;
-                docker.enable = true;
                 env.enable = true;
                 json.enable = true;
                 json5.enable = true;

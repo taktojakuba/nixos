@@ -16,5 +16,6 @@
     ./asus.nix
     ./kernel.nix
     ./nvf.nix
+    ./tmux.nix
   ];
 }
