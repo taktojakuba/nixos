@@ -1,9 +1,8 @@
-{
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
   environment.systemPackages = with pkgs; [
     cliphist
     desktop-file-utils
@@ -21,10 +20,8 @@
     mako
     ironbar
     rofi
-    slurp
     wayland
     wayland-protocols
-    wf-recorder
     wl-clip-persist
     wlroots
     xkbcomp

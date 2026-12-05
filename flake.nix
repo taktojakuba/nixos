@@ -27,14 +27,13 @@
           nvf.nixosModules.default
           nix-flatpak.nixosModules.nix-flatpak
           ./configuration.nix
-          ./modules/flatpak.nix
         ];
       };
 
       homeConfigurations.kuba = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages."x86_64-linux";
         modules = [
-          ./home/home.nix
+          ./home/default.nix
         ];
       };
     };

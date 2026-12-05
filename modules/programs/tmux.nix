@@ -5,7 +5,11 @@
     keyMode = "vi";
     baseIndex = 1;
     terminal = "tmux-256color";
-    plugins = with pkgs.tmuxPlugins; [ sensible ];
+    plugins = with pkgs.tmuxPlugins; [ sensible resurrect continuum ];
+        extraConfigBeforePlugins = ''
+            set -g @continuum-restore 'on'
+            set -g @continuum-save-interval '5'
+        '';
     extraConfig = ''
       set -g mouse on
       set -g pane-base-index 1
@@ -30,8 +34,6 @@
 
       bind -n M-r split-window -h -c "#{pane_current_path}"
       bind -n M-f split-window -v -c "#{pane_current_path}"
-
-      bind -n M-R source-file /etc/tmux.conf
 
       bind -n M-Left  select-pane -L
       bind -n M-Down  select-pane -D

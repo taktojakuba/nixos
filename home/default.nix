@@ -1,7 +1,7 @@
-{ config, pkgs, ... }: {
+{
   imports = [
-    ./fish.nix
-    ./gtk.nix
+    ./desktop
+    ./shell
   ];
 
   home = {

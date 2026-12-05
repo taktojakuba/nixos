@@ -1,21 +1,13 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
+  programs.dconf.enable = true;
+
   services.xserver = {
     enable = false;
     displayManager.lightdm.enable = false;
   };
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    pulse.enable = true;
-  };
-  security.rtkit.enable = true;
+
   xdg.portal = {
     enable = true;
     config.common.default = [
@@ -23,6 +15,7 @@
       "wlr"
     ];
   };
+
   services.greetd = {
     enable = true;
     useTextGreeter = true;

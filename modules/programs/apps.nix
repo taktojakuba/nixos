@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
@@ -38,14 +33,6 @@
     supertuxkart
     mcomix
     krita
-    bitwarden-cli
     opencode
   ];
-
-  programs.nh = {
-    enable = true;
-    clean.enable = true;
-    clean.extraArgs = "--keep-since 4d --keep 3";
-    flake = "/home/kuba/nixos"; # sets NH_OS_FLAKE variable for you
-  };
 }
