@@ -1,4 +1,4 @@
 {
-  time.timeZone = "Europe/Warsaw";
-  console.keyMap = "us";
+	time.timeZone = "Europe/Warsaw";
+	console.keyMap = "us";
 }

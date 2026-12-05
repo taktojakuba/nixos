@@ -1,8 +1,8 @@
 {
-  imports = [
-    ./hardware-configuration.nix
-    ./modules
-  ];
+	imports = [
+		./hardware-configuration.nix
+		./modules
+	];
 
-  services.bootvine.enable = true;
+	services.bootvine.enable = true;
 }

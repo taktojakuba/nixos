@@ -1,6 +1,6 @@
 {
-  imports = [
-    ./fish
-    ./zoxide.nix
-  ];
+	imports = [
+		./fish
+		./zoxide.nix
+	];
 }

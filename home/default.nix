@@ -1,12 +1,12 @@
 {
-  imports = [
-    ./desktop
-    ./shell
-  ];
+	imports = [
+		./desktop
+		./shell
+	];
 
-  home = {
-    username = "kuba";
-    homeDirectory = "/home/kuba";
-    stateVersion = "26.05";
-  };
+	home = {
+		username = "kuba";
+		homeDirectory = "/home/kuba";
+		stateVersion = "26.05";
+	};
 }

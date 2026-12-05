@@ -1,16 +1,16 @@
 {
-  imports = [
-    ./aliases.nix
-    ./functions.nix
-  ];
+	imports = [
+		./aliases.nix
+		./functions.nix
+	];
 
-  programs.fish = {
-    enable = true;
-    generateCompletions = true;
+	programs.fish = {
+		enable = true;
+		generateCompletions = true;
 
-    interactiveShellInit = ''
+		interactiveShellInit = ''
       set fish_greeting
       jf
     '';
-  };
+	};
 }

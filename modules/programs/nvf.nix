@@ -30,7 +30,10 @@
 			filetree.nvimTree.openOnSetup = false;
 			filetree.nvimTree.mappings.toggle = "<leader>b";
 
-			clipboard = { enable = true; registers = "unnamedplus"; };
+			clipboard = {
+				enable = true;
+				registers = "unnamedplus";
+			};
 
 			binds.whichKey.enable = true;
 			git.gitsigns.enable = true;
@@ -55,30 +58,30 @@
 				nix.enable = true;
 				python.enable = true;
 				lua.enable = true;
-                fish.enable = true;
-                cmake.enable = true;
-                env.enable = true;
-                json.enable = true;
-                json5.enable = true;
-                just.enable = true;
-                make.enable = true;
-                markdown.enable = true;
-                toml.enable = true;
-                xml.enable = true;
-                yaml.enable = true;
-                angular.enable = true;
-                css.enable = true;
-                html.enable = true;
-                php.enable = true;
-                scss.enable = true;
-                svelte.enable = true;
-                tsx.enable = true;
-                twig.enable = true;
-                typescript.enable = true;
-                vue.enable = true;
-                rust.enable = true;
-                java.enable = true;
-                clang.enable = true;
+				fish.enable = true;
+				cmake.enable = true;
+				env.enable = true;
+				json.enable = true;
+				json5.enable = true;
+				just.enable = true;
+				make.enable = true;
+				markdown.enable = true;
+				toml.enable = true;
+				xml.enable = true;
+				yaml.enable = true;
+				angular.enable = true;
+				css.enable = true;
+				html.enable = true;
+				php.enable = true;
+				scss.enable = true;
+				svelte.enable = true;
+				tsx.enable = true;
+				twig.enable = true;
+				typescript.enable = true;
+				vue.enable = true;
+				rust.enable = true;
+				java.enable = true;
+				clang.enable = true;
 			};
 			keymaps = [
 				{

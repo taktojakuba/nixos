@@ -1,18 +1,18 @@
 { pkgs, ... }:
 
 {
-  users.users.kuba = {
-    isNormalUser = true;
-    extraGroups = [
-      "wheel"
-      "seat"
-      "networkmanager"
-      "docker"
-    ];
-    shell = pkgs.fish;
-  };
+	users.users.kuba = {
+		isNormalUser = true;
+		extraGroups = [
+			"wheel"
+			"seat"
+			"networkmanager"
+			"docker"
+		];
+		shell = pkgs.fish;
+	};
 
-  security.polkit.extraConfig = ''
+	security.polkit.extraConfig = ''
     		polkit.addRule(function(action, subject) {
     			if (
     				subject.user == "kuba"

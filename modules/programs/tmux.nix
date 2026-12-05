@@ -1,16 +1,20 @@
 { lib, pkgs, ... }: {
-  programs.tmux = {
-    enable = true;
-    clock24 = true;
-    keyMode = "vi";
-    baseIndex = 1;
-    terminal = "tmux-256color";
-    plugins = with pkgs.tmuxPlugins; [ sensible resurrect continuum ];
-        extraConfigBeforePlugins = ''
-            set -g @continuum-restore 'on'
-            set -g @continuum-save-interval '5'
-        '';
-    extraConfig = ''
+	programs.tmux = {
+		enable = true;
+		clock24 = true;
+		keyMode = "vi";
+		baseIndex = 1;
+		terminal = "tmux-256color";
+		plugins = with pkgs.tmuxPlugins; [
+			sensible
+			resurrect
+			continuum
+		];
+		extraConfigBeforePlugins = ''
+      set -g @continuum-restore 'on'
+      set -g @continuum-save-interval '5'
+    '';
+		extraConfig = ''
       set -g mouse on
       set -g pane-base-index 1
       set -g renumber-windows on
@@ -39,6 +43,9 @@
       bind -n M-Down  select-pane -D
       bind -n M-Up    select-pane -U
       bind -n M-Right select-pane -R
-    '' + lib.concatMapStrings (n: "bind -n M-${toString n} select-window -t ${toString n}\n") (lib.range 1 9);
-  };
+    ''
+		+ lib.concatMapStrings (n: "bind -n M-${toString n} select-window -t ${toString n}\n") (
+			lib.range 1 9
+		);
+	};
 }
