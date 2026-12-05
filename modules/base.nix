@@ -12,9 +12,12 @@
   services.openssh.enable = true;
   systemd.tmpfiles.rules = [
     "d /bin 0755 root root -"
-    "L+ /bin/bash - - - - ${pkgs.bash}/bin/bash"
+    "L+ /bin/fish - - - - ${pkgs.fish}/bin/fish"
   ];
-  environment.binsh = "/run/current-system/sw/bin/bash";
+  environment.binsh = "/run/current-system/sw/bin/fish";
+  programs.fish = {
+    enable = true;
+  };
   nixpkgs.config.allowUnfree = true;
   programs.nix-ld.enable = true;
   nix.settings.experimental-features = [

@@ -55,9 +55,8 @@
 				nix.enable = true;
 				python.enable = true;
 				lua.enable = true;
-                bash.enable = true;
+                fish.enable = true;
                 cmake.enable = true;
-                docker.enable = true;
                 env.enable = true;
                 json.enable = true;
                 json5.enable = true;

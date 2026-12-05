@@ -25,7 +25,6 @@
     playerctl
     rsync
     spotify
-    tmux
     unzip
     wget
     wiremix
@@ -39,6 +38,8 @@
     supertuxkart
     mcomix
     krita
+    bitwarden-cli
+    opencode
   ];
 
   programs.nh = {

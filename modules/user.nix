@@ -14,7 +14,7 @@
       "networkmanager"
       "docker"
     ];
-    shell = pkgs.bash;
+    shell = pkgs.fish;
   };
 
   security.polkit.extraConfig = ''
@@ -35,9 +35,4 @@
     			}
     		});
     	'';
-
-  programs.bash = {
-    completion.enable = true;
-    vteIntegration = true;
-  };
 }

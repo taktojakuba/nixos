@@ -13,5 +13,6 @@
     ./user.nix
     ./kernel.nix
     ./nvf.nix
+    ./tmux.nix
   ];
 }

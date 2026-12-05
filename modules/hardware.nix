@@ -44,7 +44,7 @@
   };
 
   services.scx-loader = {
-    enable = true;
+    enable = false;
     config = {
       default_sched = "scx_bpfland";
     };
