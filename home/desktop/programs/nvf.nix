@@ -7,10 +7,6 @@
 				shiftwidth = 4;
 			};
 
-			theme.enable = true;
-			theme.name = "gruvbox";
-			theme.style = "dark";
-
 			dashboard.dashboard-nvim = {
 				enable = true;
 				setupOpts.config.header = [
