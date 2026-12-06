@@ -1,37 +1,38 @@
 { config, ... }:
 let
 	c = config.lib.stylix.colors;
-	lbl = text: { label.content.string = { inherit text; foreground = "${c.base0B}ff"; }; };
-	open = lbl "[";
-	close = lbl "]";
+	bg = "${c.base00}ff";
+	str = text: { string = { inherit text; deco.background.color = bg; }; };
+	lbl = text: { label.content.string = { inherit text; foreground = "${c.base0B}ff"; deco.background.color = bg; }; };
+	open = lbl " [ ";
+	close = lbl " ] ";
 	sep = lbl " / ";
 in
 {
 	programs.yambar = {
 		enable = true;
-        package = null;
+		package = null;
 		settings.bar = {
 			location = "top";
 			height = 26;
-			background = "${c.base00}ff";
+			background = "00000000";
 			foreground = "${c.base05}ff";
-			font = "Fixedsys Excelsior 3.01:pixelsize=14";
-			center = [
+			font = "Fixedsys Excelsior 3.01:pixelsize=16";
+			spacing = 0;
+			left-margin = 0;
+			left = [
 				open
-				{ clock.content.string.text = "{time}"; }
-				close
-			];
-			right = [
-				open
-                { cpu = { poll-interval = 2000; content.map.conditions."id < 0".string.text = "cpu {cpu}%"; }; }
-                sep
-				{ mem = { poll-interval = 2000; content.string.text = "ram {percent_used}%"; }; }
+				{ cpu = { poll-interval = 2000; content.map.conditions."id < 0" = str "cpu {cpu}%"; }; }
 				sep
-			    { network.content.map.conditions."name == wlp0s20f3".string.text = "{ssid}"; }
-                sep
-				{ battery = { name = "BAT0"; poll-interval = 250; content.string.text = "bat {capacity}%"; }; }
+				{ mem = { poll-interval = 2000; content = str "ram {percent_used}%"; }; }
 				sep
-				{ alsa = { card = "default"; mixer = "Master"; content.string.text = "vol {percent}%"; }; }
+				{ network.content.map.conditions."name == wlp0s20f3" = str "{ssid}"; }
+				sep
+				{ battery = { name = "BAT0"; poll-interval = 250; content = str "bat {capacity}%"; }; }
+				sep
+				{ alsa = { card = "default"; mixer = "Master"; content = str "vol {percent}%"; }; }
+				sep
+				{ clock.content = str "{time}"; }
 				close
 			];
 		};
