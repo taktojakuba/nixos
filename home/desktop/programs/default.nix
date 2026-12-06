@@ -6,5 +6,6 @@
         ./yazi.nix
         ./tmux.nix
         ./nvf.nix
+        ./vesktop.nix
 	];
 }
