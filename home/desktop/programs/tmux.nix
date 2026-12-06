@@ -5,15 +5,17 @@
 		keyMode = "vi";
 		baseIndex = 1;
 		terminal = "tmux-256color";
-		plugins = with pkgs.tmuxPlugins; [
-			sensible
-			resurrect
-			continuum
-		];
-		extraConfigBeforePlugins = ''
-      set -g @continuum-restore 'on'
-      set -g @continuum-save-interval '5'
-    '';
+    plugins = with pkgs.tmuxPlugins; [
+	    sensible
+	    resurrect
+	  {
+		  plugin = continuum;
+		  extraConfig = ''
+			  set -g @continuum-restore 'on'
+			  set -g @continuum-save-interval '5'
+		  '';
+	  }
+    ];
 		extraConfig = ''
       set -g mouse on
       set -g pane-base-index 1
@@ -49,3 +51,4 @@
 		);
 	};
 }
+

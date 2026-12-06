@@ -24,7 +24,6 @@
 			nixosConfigurations.thinknix = nixpkgs.lib.nixosSystem {
 				system = "x86_64-linux";
 				modules = [
-					nvf.nixosModules.default
 					nix-flatpak.nixosModules.nix-flatpak
 					./configuration.nix
 				];
@@ -33,6 +32,7 @@
 			homeConfigurations.kuba = home-manager.lib.homeManagerConfiguration {
 				pkgs = nixpkgs.legacyPackages."x86_64-linux";
 				modules = [
+                    nvf.homeModules.default
 					./home/default.nix
 				];
 			};
