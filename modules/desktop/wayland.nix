@@ -10,6 +10,9 @@
 		noctalia
 		slurp
 		swayimg
+        swaylock
+        swayidle
+        yambar
 		wf-recorder
 		wl-clipboard
 		wlr-randr
@@ -18,7 +21,6 @@
 		libxcb
 		libxkbcommon
 		mako
-		ironbar
 		rofi
 		wayland
 		wayland-protocols
