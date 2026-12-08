@@ -1,6 +1,7 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
 	inherit (config.lib.formats.rasi) mkLiteral;
+	flat = { background-color = lib.mkForce (mkLiteral "transparent"); };
 in
 {
 	programs.rofi = {
@@ -33,6 +34,12 @@ in
 				border-radius = mkLiteral "0";
 				padding = mkLiteral "8px 12px";
 			};
+			"element normal.normal" = flat;
+			"element alternate.normal" = flat;
+			"element normal.active" = flat;
+			"element alternate.active" = flat;
+			"element normal.urgent" = flat;
+			"element alternate.urgent" = flat;
 		};
 	};
 }
