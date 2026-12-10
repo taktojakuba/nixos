@@ -20,5 +20,7 @@
 		clear = "printf '\\033[H\\033[2J\\033[3J'";
 
 		tmux = "tmux new-session -A -s main";
+
+        py = "python";
 	};
 }
