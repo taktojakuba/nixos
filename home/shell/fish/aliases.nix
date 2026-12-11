@@ -14,7 +14,7 @@
 		cd = "cs";
 
 		gpp = "g++";
-
+    
 		ls = "ls -Alh --color=auto --group-directories-first";
 
 		clear = "printf '\\033[H\\033[2J\\033[3J'";
@@ -22,5 +22,7 @@
 		tmux = "tmux new-session -A -s main";
 
         py = "python";
+
+        bltui = "bluetuith";
 	};
 }

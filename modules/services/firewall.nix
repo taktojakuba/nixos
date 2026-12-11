@@ -1,5 +1,7 @@
-{ ... }:
+{config, lib, ... }:
 {
+    options.firewall.enable = lib.mkEnableOption "firewall";
+    config = lib.mkIf config.firewall.enable {
     networking ={
         nftables.enable = true;
         firewall = {
@@ -14,5 +16,6 @@
             wifi.macAddress = "random";
             wifi.scanRandMacAddress = true;
         };
+    };
     };
 }

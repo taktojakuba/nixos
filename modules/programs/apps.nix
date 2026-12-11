@@ -10,8 +10,7 @@
 		fastfetch
 		firefox
 		fzf
-		jetbrains.idea
-		jetbrains.webstorm
+		intellij-idea
 		vscode
 		libnotify
 		matugen
@@ -30,9 +29,8 @@
 		foot
 		localsend
 		vesktop
-		supertuxkart
-		mcomix
 		krita
 		opencode
+        tree
 	];
 }

@@ -12,6 +12,12 @@
 		            border-radius: 0 !important;
 		            font-family: "Fixedsys Excelsior 3.01" !important;
 	            }
+                [class*="avatar"] foreignObject,
+                [class*="avatar"] mask,
+                [class*="avatar"] svg {
+                    clip-path: none !important;
+                    mask: none !important;
+                }
             '';
 			settings = {
 				disableBackgroundOptimization = true;
