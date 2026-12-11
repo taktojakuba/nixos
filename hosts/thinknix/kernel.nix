@@ -1,15 +1,15 @@
 { pkgs, ... }:
 
 let
-	version = "7.4-rc2";
+	version = "7.3.8";
 
 	kernel = pkgs.linuxManualConfig {
 		inherit (pkgs) stdenv;
 		inherit version;
-		modDirVersion = "7.4.0-rc2-weebinux";
+		modDirVersion = "${version}-weebinux";
 		src = pkgs.fetchurl {
-			url = "https://github.com/torvalds/linux/archive/refs/tags/v${version}.tar.gz";
-			hash = "sha256-AQBj1fx7s6Xx+xFs/0Wr5Jd+ioIFt4QXc1BWgMegFLs=";
+			url = "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${version}.tar.xz";
+			hash = "sha256-kuEY837JlxuyD5EUTMWQf6xK94mfYBCWgc4kYuDiLuw=";
 		};
 		configfile = ./kernel.config;
 		allowImportFromDerivation = true;
@@ -25,3 +25,4 @@ in
 		"pcie_port_pm=off"
 	];
 }
+

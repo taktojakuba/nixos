@@ -5,5 +5,8 @@
 	];
 
 	services.bootvine.enable = true;
-    firewall.enable = true;
+    services.firewall.enable = true;
+    services.docker.enable = false;
+    services.asus.enable = false;
+    desktop.sway.enable = true;
 }

@@ -1,7 +1,7 @@
 {config, lib, ... }:
 {
-    options.firewall.enable = lib.mkEnableOption "firewall";
-    config = lib.mkIf config.firewall.enable {
+    options.services.firewall.enable = lib.mkEnableOption "firewall service";
+    config = lib.mkIf config.services.firewall.enable {
     networking ={
         nftables.enable = true;
         firewall = {
