@@ -2,6 +2,7 @@
 	imports = [
 		./hardware-configuration.nix
 		../../modules
+        ./kernel.nix
 	];
 
 	services.bootvine.enable = true;
