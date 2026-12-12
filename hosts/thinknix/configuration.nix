@@ -10,7 +10,7 @@
     services.firewall.enable = true;
     services.docker.enable = false;
     services.asus.enable = false;
-    desktop.sway.enable = true;
+    desktop.sway.enable = false;
     display.greeter = true;
     system.nvidia.enable = false;
     programs.games.enable = false;

@@ -2,7 +2,7 @@
 
 {
 	environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
+    xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 	environment.systemPackages = with pkgs; [
 		cliphist
 		desktop-file-utils
