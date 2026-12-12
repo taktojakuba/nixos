@@ -21,11 +21,14 @@
         justfetch.url = "github:taktojakuba/justfetch";
         justfetch.inputs.nixpkgs.follows = "nixpkgs";
 
+        justmanage.url = "github:taktojakuba/justmanage";
+        justmanage.inputs.nixpkgs.follows = "nixpkgs";
+
         ytm.url = "github:peternaame-boop/ytm-player";
         ytm.inputs.nixpkgs.follows = "nixpkgs";
 
 	};
-	outputs = { nixpkgs, home-manager, stylix, nvf, nix-flatpak, weebwl, justfetch, ytm, ... }:
+	outputs = { nixpkgs, home-manager, stylix, nvf, nix-flatpak, weebwl, justfetch, ytm, justmanage, ... }:
 	{
 		nixosConfigurations = nixpkgs.lib.genAttrs [ "thinknix" "nixasus" ] (
 			host:
@@ -38,6 +41,7 @@
                             weebwl.packages.x86_64-linux.default
                             justfetch.packages.x86_64-linux.default
                             ytm.packages.x86_64-linux.default
+                            justmanage.packages.x86_64-linux.default
                         ];
                     }
 					./hosts/${host}/configuration.nix
