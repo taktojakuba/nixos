@@ -44,13 +44,19 @@
 				];
 			}
 		);
-		homeConfigurations.kuba = home-manager.lib.homeManagerConfiguration {
-			pkgs = nixpkgs.legacyPackages."x86_64-linux";
-			modules = [
-				nvf.homeManagerModules.default
-				stylix.homeModules.stylix
-				./home/default.nix
-			];
-		};
+        homeConfigurations = nixpkgs.lib.listToAttrs (
+	        map (host: {
+		        name = "kuba@${host}";
+		        value = home-manager.lib.homeManagerConfiguration {
+			    pkgs = nixpkgs.legacyPackages."x86_64-linux";
+			    modules = [
+				    nvf.homeManagerModules.default
+				    stylix.homeModules.stylix
+				    ./home/default.nix
+				    ./home/hosts/${host}.nix
+			    ];
+		    };
+	        }) [ "thinknix" "nixasus" ]
+        );
 	};
 }
