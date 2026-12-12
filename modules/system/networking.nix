@@ -1,6 +1,4 @@
 {
-	networking.hostName = "thinknix";
-
 	networking.networkmanager = {
 		enable = true;
 		dns = "default";

@@ -1,4 +1,5 @@
 {
+	networking.hostName = "thinknix";
 	imports = [
 		./hardware-configuration.nix
 		../../modules
@@ -10,4 +11,7 @@
     services.docker.enable = false;
     services.asus.enable = false;
     desktop.sway.enable = true;
+    display.greeter = true;
+    system.nvidia.enable = false;
+    programs.games.enable = false;
 }

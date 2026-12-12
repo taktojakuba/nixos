@@ -9,5 +9,6 @@
 		./shell.nix
 		./user.nix
 		./version.nix
+        ./nvidia.nix
 	];
 }
