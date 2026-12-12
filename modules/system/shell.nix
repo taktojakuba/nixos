@@ -6,6 +6,5 @@
 		"L+ /bin/fish - - - - ${pkgs.fish}/bin/fish"
 	];
 
-	environment.binsh = "/run/current-system/sw/bin/fish";
 	programs.fish.enable = true;
 }
