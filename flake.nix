@@ -14,8 +14,18 @@
 		nvf.inputs.nixpkgs.follows = "nixpkgs";
 
 		nix-flatpak.url = "github:gmodena/nix-flatpak";
+
+        weebwl.url = "github:taktojakuba/weebwl";
+        weebwl.inputs.nixpkgs.follows = "nixpkgs";
+
+        justfetch.url = "github:taktojakuba/justfetch";
+        justfetch.inputs.nixpkgs.follows = "nixpkgs";
+
+        ytm.url = "github:peternaame-boop/ytm-player";
+        ytm.inputs.nixpkgs.follows = "nixpkgs";
+
 	};
-	outputs = { nixpkgs, home-manager, stylix, nvf, nix-flatpak, ... }:
+	outputs = { nixpkgs, home-manager, stylix, nvf, nix-flatpak, weebwl, justfetch, ytm, ... }:
 	{
 		nixosConfigurations = nixpkgs.lib.genAttrs [ "thinknix" "nixasus" ] (
 			host:
@@ -23,6 +33,13 @@
 				system = "x86_64-linux";
 				modules = [
 					nix-flatpak.nixosModules.nix-flatpak
+                    {
+                        environment.systemPackages = [
+                            weebwl.packages.x86_64-linux.default
+                            justfetch.packages.x86_64-linux.default
+                            ytm.packages.x86_64-linux.default
+                        ];
+                    }
 					./hosts/${host}/configuration.nix
 				];
 			}
