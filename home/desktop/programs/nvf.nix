@@ -9,7 +9,8 @@
 
 			dashboard.dashboard-nvim = {
 				enable = true;
-				setupOpts.config.header = [
+				setupOpts.config ={
+                header = [
 					"██╗    ██╗███████╗███████╗██████╗ ██╗   ██╗██╗███╗   ███╗"
 					"██║    ██║██╔════╝██╔════╝██╔══██╗██║   ██║██║████╗ ████║"
 					"██║ █╗ ██║█████╗  █████╗  ██████╔╝██║   ██║██║██╔████╔██║"
@@ -17,8 +18,10 @@
 					"╚███╔███╔╝███████╗███████╗██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║"
 					" ╚══╝╚══╝ ╚══════╝╚══════╝╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝"
 				];
-			};
-
+                    center = [ ];
+                    footer = [ ];
+                };
+            };
 			statusline.lualine.enable = true;
 			telescope.enable = true;
 			autocomplete.nvim-cmp.enable = true;
