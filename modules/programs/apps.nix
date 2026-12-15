@@ -32,5 +32,6 @@
 		krita
 		opencode
         tree
+        kew
 	];
 }

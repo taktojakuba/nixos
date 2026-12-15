@@ -16,6 +16,7 @@
 		wf-recorder
 		wl-clipboard
 		wlr-randr
+        wlsunset
 		grim
 		libdrm
 		libxcb
