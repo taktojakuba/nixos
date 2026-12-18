@@ -3,6 +3,7 @@
     stylix = {
         enable = true;
         targets = {
+            nvf.enable = false;
             firefox = {
                 profileNames = [ "default" ];
                 colorTheme.enable = true;

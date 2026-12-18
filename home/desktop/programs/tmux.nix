@@ -23,7 +23,7 @@
       set -ga terminal-overrides ",*:RGB"
       set -g set-clipboard on
 
-      set -g status-position top
+      set -g status-position bottom
       set -g status-interval 1
       set -g status-left-length 40
       set -g status-right-length 80
