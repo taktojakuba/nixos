@@ -2,8 +2,8 @@
 
 {
 	systemd.tmpfiles.rules = [
-		"d /bin 0755 root root -"
-		"L+ /bin/fish - - - - ${pkgs.fish}/bin/fish"
+		"L+ /usr/bin/bash - - - - ${pkgs.bashInteractive}/bin/bash"
+		"L+ /usr/bin/fish - - - - ${pkgs.fish}/bin/fish"
 	];
 
 	programs.fish.enable = true;
