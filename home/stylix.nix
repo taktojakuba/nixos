@@ -31,7 +31,7 @@
                 package = pkgs.noto-fonts;
                 name = "Noto Sans";
             };
-            sizes.terminal = 14;
+            sizes.terminal = 16;
         };
     };
 }

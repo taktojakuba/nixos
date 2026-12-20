@@ -33,5 +33,6 @@
 		opencode
         tree
         kew
+        prismlauncher
 	];
 }
